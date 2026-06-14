@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cloud Bus Pass System</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#0f172a;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:90%;
+            max-width:500px;
+            background:#1e293b;
+            padding:30px;
+            border-radius:20px;
+            color:white;
+            box-shadow:0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        input, select{
+            width:100%;
+            padding:15px;
+            margin-bottom:15px;
+            border:none;
+            border-radius:10px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            background:#2563eb;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .ticket{
+            margin-top:25px;
+            background:#334155;
+            padding:20px;
+            border-radius:15px;
+            display:none;
+        }
+
+        .ticket h2{
+            margin-bottom:15px;
+            color:#60a5fa;
+        }
+
+        .ticket p{
+            margin:8px 0;
+            font-size:18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚌 Cloud Bus Pass System</h1>
+
+        <input type="text" id="name" placeholder="Enter Your Name">
+
+        <select id="route">
+            <option>Select Bus Route</option>
+            <option>Chennai → Tambaram</option>
+            <option>Chennai → Velachery</option>
+            <option>Chennai → T Nagar</option>
+            <option>Chennai → Airport</option>
+        </select>
+
+        <input type="text" id="seat" placeholder="Enter Seat Number">
+
+        <input type="date" id="date">
+
+        <button onclick="bookTicket()">Book Ticket</button>
+
+        <div class="ticket" id="ticketBox">
+
+            <h2>🎫 Ticket Confirmed</h2>
+
+            <p><b>Name:</b> <span id="showName"></span></p>
+
+            <p><b>Route:</b> <span id="showRoute"></span></p>
+
+            <p><b>Seat:</b> <span id="showSeat"></span></p>
+
+            <p><b>Date:</b> <span id="showDate"></span></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function bookTicket(){
+
+            let name = document.getElementById("name").value;
+            let route = document.getElementById("route").value;
+            let seat = document.getElementById("seat").value;
+            let date = document.getElementById("date").value;
+
+            document.getElementById("showName").innerText = name;
+            document.getElementById("showRoute").innerText = route;
+            document.getElementById("showSeat").innerText = seat;
+            document.getElementById("showDate").innerText = date;
+
+            document.getElementById("ticketBox").style.display = "block";
+        }
+
+    </script>
+
+</body>
+
+</html>
